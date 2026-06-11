@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sounak Das — Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #f8f8f6;
+        --ink: #111111;
+        --muted: #666666;
+        --accent: #3b6ea5;
+        --rule: #dededd;
+        --mono: "IBM Plex Mono", monospace;
+        --sans: "Inter", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        /* prevent horizontal scroll on mobile */
+        overflow-x: hidden;
+      }
+
+      /* ── Layout ── */
+      .container {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* ── Nav ── */
+      nav {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--rule);
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+        z-index: 100;
+      }
+      nav .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .nav-logo {
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink);
+        text-decoration: none;
+        letter-spacing: -0.01em;
+        flex-shrink: 0;
+      }
+
+      /* Desktop nav links */
+      .nav-links {
+        display: flex;
+        gap: 24px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+        text-decoration: none;
+        letter-spacing: 0.04em;
+        transition: color 0.15s;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+      .nav-links a:hover {
+        color: var(--ink);
+      }
+
+      /* Hamburger button — hidden on desktop */
+      .nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+        margin: -8px;
+        color: var(--ink);
+        min-width: 44px;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+      }
+      .nav-toggle svg {
+        display: block;
+      }
+
+      /* Mobile drawer */
+      .nav-drawer {
+        display: none;
+        flex-direction: column;
+        background: var(--bg);
+        border-bottom: 1px solid var(--rule);
+        padding: 0;
+        overflow: hidden;
+        max-height: 0;
+        transition:
+          max-height 0.25s ease,
+          padding 0.25s ease;
+      }
+      .nav-drawer.open {
+        max-height: 300px;
+        padding: 8px 0 16px;
+      }
+      .nav-drawer a {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 12px 20px;
+        display: block;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        letter-spacing: 0.04em;
+        transition: color 0.15s;
+      }
+      .nav-drawer a:hover,
+      .nav-drawer a:active {
+        color: var(--ink);
+      }
+
+      /* ── Hero ── */
+      .hero {
+        padding: 64px 0 56px;
+      }
+      .terminal-prompt {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .prompt-prefix {
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+      .cursor {
+        display: inline-block;
+        width: 7px;
+        height: 14px;
+        background: var(--accent);
+        vertical-align: text-bottom;
+        flex-shrink: 0;
+        animation: blink 1.1s step-end infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .hero h1 {
+        font-family: var(--mono);
+        font-size: clamp(26px, 7vw, 40px);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+        margin-bottom: 18px;
+      }
+      .hero-sub {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+      .hero-sub a {
+        color: var(--accent);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.15s;
+      }
+      .hero-sub a:hover {
+        border-color: var(--accent);
+      }
+      .hero-links {
+        margin-top: 32px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        padding: 11px 18px;
+        min-height: 44px;
+        border-radius: 3px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition:
+          background 0.15s,
+          color 0.15s,
+          border-color 0.15s;
+      }
+      .btn-primary {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .btn-primary:hover {
+        background: #333;
+      }
+      .btn-secondary {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--rule);
+      }
+      .btn-secondary:hover {
+        border-color: #aaa;
+      }
+
+      /* ── Section ── */
+      section {
+        padding: 48px 0;
+        border-top: 1px solid var(--rule);
+      }
+      .section-label {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 32px;
+      }
+
+      /* ── Experience ── */
+      .exp-item {
+        margin-bottom: 40px;
+      }
+      .exp-item:last-child {
+        margin-bottom: 0;
+      }
+      .exp-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-bottom: 2px;
+      }
+      .exp-company {
+        font-family: var(--mono);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .exp-period {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .exp-role {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+      .exp-bullets {
+        list-style: none;
+        padding: 0;
+      }
+      .exp-bullets li {
+        font-size: 14px;
+        line-height: 1.75;
+        color: #333;
+        padding-left: 16px;
+        position: relative;
+        margin-bottom: 12px;
+      }
+      .exp-bullets li::before {
+        content: "–";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+      }
+
+      /* ── Projects ── */
+      .project-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      .project-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .project-name {
+        font-family: var(--mono);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .project-title-group {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .project-badge {
+        font-family: var(--mono);
+        font-size: 10px;
+        padding: 3px 7px;
+        border: 1px solid var(--rule);
+        border-radius: 999px;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        line-height: 1.2;
+      }
+      .project-link {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--accent);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.15s;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .project-link:hover {
+        border-color: var(--accent);
+      }
+      .project-desc {
+        font-size: 14px;
+        color: #444;
+        line-height: 1.75;
+        margin-bottom: 10px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .tag {
+        font-family: var(--mono);
+        font-size: 11px;
+        padding: 4px 8px;
+        background: #ebebea;
+        border-radius: 2px;
+        color: #555;
+        letter-spacing: 0.02em;
+      }
+
+      /* ── Skills ── */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 40px;
+      }
+      .skill-group-label {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .skill-list {
+        font-size: 13px;
+        color: #444;
+        line-height: 1.75;
+      }
+
+      /* ── Education / Extras ── */
+      .edu-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .edu-school {
+        font-family: var(--mono);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .edu-period {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .edu-detail {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .extra-items {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .extra-items li {
+        font-size: 14px;
+        color: #444;
+        padding-left: 16px;
+        position: relative;
+        line-height: 1.75;
+      }
+      .extra-items li::before {
+        content: "–";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+      }
+
+      /* ── Footer ── */
+      footer {
+        border-top: 1px solid var(--rule);
+        padding: 28px 0 44px;
+      }
+      footer .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .footer-note {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .footer-links {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+      }
+      .footer-links a {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+        text-decoration: none;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        transition: color 0.15s;
+      }
+      .footer-links a:hover {
+        color: var(--ink);
+      }
+
+      /* ─────────────────────────────
+       Mobile  (≤ 600px)
+    ───────────────────────────── */
+      @media (max-width: 600px) {
+        /* Nav: show hamburger, hide inline links */
+        .nav-links {
+          display: none;
+        }
+        .nav-toggle {
+          display: inline-flex;
+        }
+        .nav-drawer {
+          display: flex;
+        }
+
+        /* Hero */
+        .hero {
+          padding: 44px 0 40px;
+        }
+        .terminal-prompt {
+          font-size: 11px;
+        }
+
+        /* Sections */
+        section {
+          padding: 36px 0;
+        }
+        .section-label {
+          margin-bottom: 24px;
+        }
+
+        /* Skills: single column */
+        .skills-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        /* Hero buttons: full width */
+        .hero-links {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .btn {
+          justify-content: center;
+          width: 100%;
+        }
+
+        /* Footer: stack */
+        footer .container {
+          flex-direction: column;
+          align-items: center;
+          gap: 16px;
+        }
+        .footer-links {
+          gap: 16px;
+        }
+      }
+
+      /* Very small (≤ 360px) */
+      @media (max-width: 360px) {
+        .container {
+          padding: 0 16px;
+        }
+        .hero h1 {
+          font-size: 24px;
+        }
+        .terminal-prompt {
+          font-size: 10px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cursor {
+          animation: none;
+        }
+        .nav-drawer {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Nav -->
+    <nav>
+      <div class="container">
+        <a class="nav-logo" href="#">sounak.das</a>
+        <ul class="nav-links">
+          <li><a href="#experience">experience</a></li>
+          <li><a href="#projects">projects</a></li>
+          <li><a href="#skills">skills</a></li>
+          <li><a href="mailto:sounak10das@gmail.com">contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="container">
+      <header class="hero">
+        <div class="terminal-prompt">
+          <span class="prompt-prefix">sounak@nitdgp:~$</span>
+          <span id="typed-text"></span>
+          <span class="cursor"></span>
+        </div>
+        <h1>Sounak Das</h1>
+        <p class="hero-sub">
+          Software engineer focused on distributed systems, cloud
+          infrastructure, and intelligent applications. Enjoy designing scalable
+          platforms, automating complex workflows, and building reliable systems
+          that operate at scale.
+        </p>
+        <div class="hero-links">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/Sounak10"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+          <a
+            class="btn btn-secondary"
+            href="https://linkedin.com/in/sounak-das-4544b0250"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+          <a class="btn btn-secondary" href="mailto:sounak10das@gmail.com"
+            >sounak10das@gmail.com</a
+          >
+        </div>
+      </header>
+    </div>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="container">
+        <p class="section-label">Experience</p>
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-company">BlackRock</span>
+            <span class="exp-period">Jan 2026 – Jun 2026</span>
+          </div>
+          <div class="exp-role">Software Engineering Intern · Gurgaon</div>
+          <ul class="exp-bullets">
+            <li>
+              Owned a full rewrite of a legacy Streamlit report tool into a
+              Flask REST API + React frontend — engineered data pipelines from
+              AWS S3 and Snowflake with an in-memory cache, automating
+              PowerPoint generation via python-pptx and eliminating 90% of
+              manual report effort. Maintained the legacy system in parallel
+              during transition.
+            </li>
+            <li>
+              Co-developed an asynchronous QC agent (Python, LangChain, Flask,
+              React) that runs continuously against manually authored PowerPoint
+              reports — validating formatting and cross-slide data consistency
+              via context-aware prompt engineering, delivering structured Excel
+              audit logs via email without human intervention; cut manual review
+              time by 80%.
+            </li>
+            <li>Configured Azure Pipelines for CI/CD across both platforms.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <p class="section-label">Projects</p>
+        <div class="project-grid">
+          <div class="project-item">
+            <div class="project-header">
+              <span class="project-name">GoSh</span>
+              <a
+                class="project-link"
+                href="https://github.com/Sounak10/GoSh"
+                target="_blank"
+                rel="noopener"
+                >github ↗</a
+              >
+            </div>
+            <p class="project-desc">
+              A POSIX-compliant Unix shell built from scratch in Go. Implements
+              process lifecycle management, N-stage concurrent pipelines via
+              <code>os.Pipe()</code> and goroutines, a background job manager
+              with mutex-guarded state, and a programmable tab completion engine
+              with LCP logic and external completer script support.
+            </p>
+            <div class="tags">
+              <span class="tag">Go</span>
+              <span class="tag">Linux</span>
+              <span class="tag">POSIX</span>
+              <span class="tag">Systems</span>
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-header">
+              <span class="project-name">Online Judge</span>
+              <a
+                class="project-link"
+                href="https://github.com/Sounak10"
+                target="_blank"
+                rel="noopener"
+                >github ↗</a
+              >
+            </div>
+            <p class="project-desc">
+              Distributed code execution platform in Go — RabbitMQ for async job
+              queuing, Isolate for sandboxed resource-limited execution (CPU,
+              memory, time) across multiple languages. Real-time verdict
+              delivery via SSE, REST API on Echo/PostgreSQL, Next.js frontend.
+            </p>
+            <div class="tags">
+              <span class="tag">Go</span>
+              <span class="tag">RabbitMQ</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Next.js</span>
+              <span class="tag">Isolate</span>
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-header">
+              <div class="project-title-group">
+                <span class="project-name">GNCS</span>
+                <span class="project-badge">Institute Project</span>
+              </div>
+            </div>
+            <p class="project-desc">
+              GLUG's Networked Compute System — a VM provisioning platform built
+              for the NIT Durgapur CS department. Students and lab instructors
+              manage virtual machines through a Next.js dashboard over the
+              college intranet; the backend orchestrates Vagrant + QEMU/KVM to
+              spin up and tear down VMs, with Ansible handling configuration
+              management and APScheduler driving scheduled jobs. Provisioned VMs
+              are accessed exclusively via SSH — the FastAPI backend and Nginx
+              reverse proxy sit entirely server-side.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">Vagrant</span>
+              <span class="tag">QEMU/KVM</span>
+              <span class="tag">Ansible</span>
+              <span class="tag">Next.js</span>
+              <span class="tag">PostgreSQL</span>
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-header">
+              <span class="project-name">FoobarCTF Infrastructure</span>
+            </div>
+            <p class="project-desc">
+              Architected and operated the Kubernetes infrastructure for
+              FoobarCTF 2025 as Tech & Cybersecurity Head at GLUG NIT Durgapur —
+              containerized challenges deployed for high availability and
+              auto-healing under load from 300+ global participants.
+            </p>
+            <div class="tags">
+              <span class="tag">Kubernetes</span>
+              <span class="tag">Docker</span>
+              <span class="tag">CTF</span>
+              <span class="tag">Infra</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <p class="section-label">Skills</p>
+        <div class="skills-grid">
+          <div>
+            <p class="skill-group-label">Languages</p>
+            <p class="skill-list">Go, Rust, C/C++, Python, TypeScript, Java</p>
+          </div>
+          <div>
+            <p class="skill-group-label">Infra & Cloud</p>
+            <p class="skill-list">
+              Kubernetes, Docker, AWS (S3, EC2), GCP (GKE, Compute Engine),
+              Nginx, Azure Pipelines
+            </p>
+          </div>
+          <div>
+            <p class="skill-group-label">Data & Messaging</p>
+            <p class="skill-list">
+              PostgreSQL, Snowflake, RabbitMQ, Redis, MongoDB
+            </p>
+          </div>
+          <div>
+            <p class="skill-group-label">Web</p>
+            <p class="skill-list">
+              React.js, Next.js, Flask, Echo (Go), Express.js
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="container">
+        <p class="section-label">Education</p>
+        <div class="edu-row">
+          <span class="edu-school">NIT Durgapur</span>
+          <span class="edu-period">2022 – 2026</span>
+        </div>
+        <p class="edu-detail">B.Tech</p>
+
+        <ul class="extra-items">
+          <li>
+            As Tech & Cybersecurity Head of GLUG NIT Durgapur, architected and
+            operated the Kubernetes-based infrastructure for FoobarCTF 2025,
+            delivering highly available containerized challenge environments for
+            300+ participants worldwide.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <ul class="footer-links">
+          <li><a href="mailto:sounak10das@gmail.com">email</a></li>
+          <li>
+            <a
+              href="https://linkedin.com/in/sounak-das-4544b0250"
+              target="_blank"
+              rel="noopener"
+              >linkedin</a
+            >
+          </li>
+          <li>
+            <a href="https://github.com/Sounak10" target="_blank" rel="noopener"
+              >github</a
+            >
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <script>
+      // Typewriter effect for hero prompt
+      const lines = [" whoami", " ls projects/", " cat README.md"];
+      let lineIdx = 0;
+      let charIdx = 0;
+      let deleting = false;
+      let pause = 0;
+      const el = document.getElementById("typed-text");
+
+      function tick() {
+        const current = lines[lineIdx];
+        if (!deleting) {
+          el.textContent = current.slice(0, ++charIdx);
+          if (charIdx === current.length) {
+            pause = 28;
+            deleting = true;
+          }
+        } else {
+          if (pause-- > 0) {
+            setTimeout(tick, 60);
+            return;
+          }
+          el.textContent = current.slice(0, --charIdx);
+          if (charIdx === 0) {
+            deleting = false;
+            lineIdx = (lineIdx + 1) % lines.length;
+            setTimeout(tick, 500);
+            return;
+          }
+        }
+        setTimeout(tick, deleting ? 30 : 70);
+      }
+      setTimeout(tick, 800);
+    </script>
+  </body>
+</html>
